@@ -1,0 +1,36 @@
+# Common configuration for the five MATD3-PS-Team conditions.
+policy:
+  peer_width: 32
+reward:
+  scheme: shared_auv_local_v3
+  correction:
+    invalid_scale: 0.2
+    deficit_weight: 0.2
+    smooth_weight: 0.1
+    invalid_navigation_budget: discounted_failure
+i1:
+  method: reachable_vo_joint_v1
+  horizon_seconds: 6.0
+  grid_levels: 9
+  coordination_passes: 2
+  max_candidate_evaluations: 256
+  physical_margin_m: 0.15
+  measurement_margin_m: 0.10
+  wave_margin_m: 0.10
+  lead_unmeasured_margin_m: 0.25
+  intervention_threshold: 0.001
+  internalization_weight: 0.5
+i2:
+  method: task_conditioned_low_rank_v1
+  rank: 4
+  hyper_width: 64
+  alpha: 1.0
+i3:
+  method: anchored_hierarchical_team_v1
+  rank: 16
+  context_width: 128
+  branch_width: 64
+  anchor:
+    usv: [0.0, 0.0]
+    auv: [0.0, 0.0]
+  mlp_widths: [284, 284]

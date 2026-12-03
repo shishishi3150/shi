@@ -1,0 +1,12 @@
+components:
+  history_length: 1
+overrides:
+  purpose: gamma_preexperiment
+  replay_buffer:
+    capacity: 2000
+    save_in_checkpoint: false
+  training:
+    batch_size: 32
+    random_warmup_env_steps: 64
+    gamma: 0.995
+template: scene_template.yaml
